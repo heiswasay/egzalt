@@ -187,6 +187,16 @@ section { position: relative; padding-block: clamp(90px, 13vw, 180px); }
 .copy { background: none; border: 0; cursor: pointer; font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); padding: 8px 0; transition: color .3s; }
 .copy:hover { color: var(--orange); }
 
+/* portfolio */
+.pf { padding-block: clamp(70px, 9vw, 130px); }
+.pf-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(32px, 5vw, 90px); align-items: center; }
+.pf h2 { font-size: clamp(40px, 5vw, 76px); line-height: 1.02; margin: 16px 0 0; }
+.pf p { margin: 22px 0 0; max-width: 40ch; font-size: clamp(16px, 1.4vw, 20px); line-height: 1.5; color: var(--muted); }
+.pf-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.pf-cover { display: block; border-radius: 10px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.5), 0 0 0 1px rgba(249,249,249,.08); transition: transform .6s var(--ease); }
+.pf-cover:hover { transform: translateY(-6px); }
+.pf-cover img { display: block; width: 100%; height: auto; }
+@media (max-width: 900px) { .pf-grid { grid-template-columns: 1fr; } }
 /* clients */
 .clients { z-index: 1; padding-block: clamp(70px, 9vw, 130px); background: linear-gradient(180deg, rgba(0,0,0,0), var(--bg) 22%, var(--bg) 78%, rgba(0,0,0,0)); }
 .clients-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 14px 40px; margin-bottom: clamp(36px, 5vw, 64px); }
@@ -252,6 +262,7 @@ footer { position: relative; z-index: 1; border-top: 1px solid var(--line); back
       <a href="#top" data-sec="top">Home</a>
       <a href="#services" data-sec="services">Services</a>
       <a href="#approach" data-sec="approach">Approach</a>
+      <a href="#portfolio" data-sec="portfolio">Portfolio</a>
       <a href="#contact" data-sec="contact">Contact</a>
       <a class="btn btn-light" href="#contact">Start a project</a>
     </nav>
@@ -398,6 +409,22 @@ footer { position: relative; z-index: 1; border-top: 1px solid var(--line); back
     </div>
   </section>
 
+  <!-- PORTFOLIO -->
+  <section class="pf" id="portfolio" aria-label="Egzalt portfolio">
+    <div class="wrap pf-grid">
+      <div>
+        <span class="eyebrow fade" data-reveal>Portfolio</span>
+        <h2 class="lines" data-reveal><span class="ln"><span>See the work</span></span><span class="ln"><span style="--d:1">behind the results.</span></span></h2>
+        <p class="fade" data-reveal style="--d:2">Case studies, real campaign numbers, content and the brands we&rsquo;ve raised, all in one PDF.</p>
+        <div class="pf-btns fade" data-reveal style="--d:3">
+          <a class="btn btn-light" href="egzalt-portfolio.pdf" target="_blank" rel="noopener">View portfolio</a>
+          <a class="btn btn-ghost" href="egzalt-portfolio.pdf" download="Egzalt-Portfolio-2026.pdf">Download PDF</a>
+        </div>
+      </div>
+      <a class="pf-cover fade" data-reveal style="--d:2" href="egzalt-portfolio.pdf" target="_blank" rel="noopener" aria-label="Open the Egzalt portfolio"><img src="portfolio-cover.jpg" alt="Egzalt Portfolio 2026 cover" width="1200" height="675" loading="lazy" decoding="async"></a>
+    </div>
+  </section>
+
   <!-- CONTACT -->
   <section class="contact" id="contact">
     <div class="wrap contact-grid">
@@ -475,7 +502,7 @@ footer { position: relative; z-index: 1; border-top: 1px solid var(--line); back
   /* nav active */
   const navLinks = $$('.nav-links a[data-sec]');
   const secIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle('on', a.dataset.sec === e.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
-  ['top', 'services', 'approach', 'contact'].forEach(id => secIO.observe(document.getElementById(id)));
+  ['top', 'services', 'approach', 'portfolio', 'contact'].forEach(id => secIO.observe(document.getElementById(id)));
 
   /* panel art: small 2D canvases with drifting tile shapes */
   const arts = $$('canvas[data-art]').map(c => ({ c, x: c.getContext('2d'), k: +c.dataset.art, on: false }));
