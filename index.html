@@ -223,6 +223,8 @@ footer { position: relative; z-index: 1; border-top: 1px solid var(--line); back
 .foot .social a { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; color: var(--muted); box-shadow: inset 0 0 0 1px var(--line); transition: color .3s, box-shadow .3s, transform .3s; }
 .foot .social a:hover, .foot .social a:focus-visible { color: var(--orange); box-shadow: inset 0 0 0 1px rgba(249,135,2,.6); transform: translateY(-2px); outline: none; }
 .foot .social svg { width: 16px; height: 16px; }
+.foot .legal { display: inline-block; margin-top: 8px; color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line); transition: color .3s, border-color .3s; }
+.foot .legal:hover, .foot .legal:focus-visible { color: var(--orange); border-color: rgba(249,135,2,.6); outline: none; }
 
 @keyframes load { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes cue { 0% { top: -40%; } 100% { top: 100%; } }
@@ -466,7 +468,7 @@ footer { position: relative; z-index: 1; border-top: 1px solid var(--line); back
       </div>
     </div>
     <div><b>Get in touch</b>contact@egzalt.com<br>egzalt.com</div>
-    <div class="r"><b>Raise your brand.</b>&copy; 2026 Egzalt</div>
+    <div class="r"><b>Raise your brand.</b>&copy; 2026 Egzalt<br><a class="legal" href="privacy-policy.html">Privacy Policy</a></div>
   </div>
 </footer>
 
